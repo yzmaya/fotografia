@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juanito Pérez | Fotografía Profesional en México</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #002855; 
+            --secondary-blue: #00509d; 
+            --accent-blue: #70d6ff; 
+            --bg-light: #f0f7ff; 
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar personalizada */
+        .navbar {
+            background-color: var(--primary-blue);
+            padding: 1rem 0;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--white) !important;
+        }
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            transition: 0.3s;
+        }
+        .nav-link:hover {
+            color: var(--accent-blue) !important;
+        }
+
+        /* 1) Hero Section (Inicio) */
+        .hero {
+            background: linear-gradient(rgba(0, 40, 85, 0.75), rgba(0, 40, 85, 0.75)), 
+                        url('https://images.unsplash.com/photo-1518107616985-bd48230d3b20?q=80&w=2070') no-repeat center center/cover;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+        }
+
+        /* Burbuja Flotante de WhatsApp en tonos AZULES */
+        .whatsapp-bubble {
+            position: fixed;
+            width: 65px;
+            height: 65px;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--secondary-blue); /* Azul del tema */
+            color: var(--white);
+            border-radius: 50%;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 0px 4px 15px rgba(0, 40, 85, 0.3);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid var(--accent-blue); /* Borde sutil azul claro */
+        }
+
+        .whatsapp-bubble:hover {
+            background-color: var(--primary-blue);
+            color: var(--accent-blue); /* El icono cambia a azul claro al pasar el mouse */
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0px 6px 20px rgba(0, 40, 85, 0.5);
+        }
+
+        /* Estilos Generales Secciones */
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        /* 3) Portafolio */
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 300px;
+            background-color: var(--primary-blue);
+        }
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+        .portfolio-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 40, 85, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 0.5s;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+        .portfolio-item:hover img { transform: scale(1.1); }
+
+        /* 4) Blog Cards */
+        .blog-card {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .blog-card:hover { transform: translateY(-5px); }
+
+        /* Botón Custom */
+        .btn-custom {
+            background-color: var(--secondary-blue);
+            color: white;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+        }
+        .btn-custom:hover {
+            background-color: var(--accent-blue);
+            color: var(--primary-blue);
+        }
+
+        footer {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 30px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/525547854125" class="whatsapp-bubble" target="_blank">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <nav class="navbar navbar-expand-lg sticky-top shadow">
+        <div class="container">
+            <a class="navbar-brand" href="#inicio">JUANITO PÉREZ</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="bi bi-list text-white fs-2"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#nosotros">¿Quiénes somos?</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portafolio">Portafolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero">
+        <div class="container text-center text-md-start">
+            <div class="row">
+                <div class="col-lg-8">
+                    <span class="badge bg-info mb-3 p-2 px-3 text-dark">Fotógrafo Profesional en México</span>
+                    <h1 class="display-2 fw-bold mb-4">Inmortaliza tu viaje por el paraíso mexicano.</h1>
+                    <p class="lead mb-5 fs-4">Contenido visual de alto impacto para viajeros y marcas de lujo.</p>
+                    <div class="d-flex gap-3 justify-content-center justify-content-md-start">
+                        <a href="#contacto" class="btn btn-custom btn-lg shadow">Agendar Sesión</a>
+                        <a href="#portafolio" class="btn btn-outline-light btn-lg rounded-pill">Ver Galería</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="nosotros" class="section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?q=80&w=1000" alt="Sobre nosotros" class="img-fluid rounded-4 shadow">
+                </div>
+                <div class="col-lg-6 ps-lg-5">
+                    <h2 class="display-5 fw-bold text-primary mb-4">Pasión por la narrativa visual</h2>
+                    <p class="lead">Con más de 10 años capturando la esencia de México, somos un equipo dedicado a la excelencia fotográfica.</p>
+                    <p>No solo tomamos fotos; contamos historias. Nos especializamos en capturar la luz perfecta, el momento genuino y la belleza inigualable de nuestros paisajes nacionales para clientes locales e internacionales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portafolio" class="section-padding bg-light">
+        <div class="container">
+            <h2 class="text-center display-5 fw-bold text-primary mb-2">Portafolio Seleccionado</h2>
+            <p class="text-center text-muted mb-5">Explora nuestras categorías y momentos capturados</p>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800" alt="Bodas">
+                        <div class="portfolio-overlay">
+                            <div>
+                                <h5>Bodas de Destino</h5>
+                                <p>Riviera Maya</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=800" alt="Arquitectura">
+                        <div class="portfolio-overlay">
+                            <div>
+                                <h5>Arquitectura</h5>
+                                <p>CDMX Contemporánea</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1585464231875-d9ef1f5ad396?q=80&w=800" alt="Lifestyle">
+                        <div class="portfolio-overlay">
+                            <div>
+                                <h5>Lifestyle</h5>
+                                <p>Pueblos Mágicos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="portfolio-item" style="height: 220px;">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600" alt="Galería 1">
+                        <div class="portfolio-overlay"><i class="bi bi-plus-lg fs-1"></i></div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="portfolio-item" style="height: 220px;">
+                        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=600" alt="Galería 2">
+                        <div class="portfolio-overlay"><i class="bi bi-plus-lg fs-1"></i></div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="portfolio-item" style="height: 220px;">
+                        <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?q=80&w=600" alt="Galería 3">
+                        <div class="portfolio-overlay"><i class="bi bi-plus-lg fs-1"></i></div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="portfolio-item" style="height: 220px;">
+                        <img src="https://images.unsplash.com/photo-1568402102990-bc541580b59f?q=80&w=600" alt="Galería 4">
+                        <div class="portfolio-overlay"><i class="bi bi-plus-lg fs-1"></i></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <button class="btn btn-custom">Ver Galería Completa</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="blog" class="section-padding">
+        <div class="container">
+            <h2 class="text-center display-5 fw-bold text-primary mb-5">Blog y Consejos</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 blog-card">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600" class="card-img-top" alt="Post 1">
+                        <div class="card-body">
+                            <h5 class="fw-bold">Mejores spots en Tulum</h5>
+                            <p class="text-muted small">15 de Marzo, 2026</p>
+                            <p class="card-text">Descubre los rincones menos conocidos pero más fotogénicos de la costa.</p>
+                            <a href="#" class="text-primary fw-bold text-decoration-none">Leer más →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 blog-card">
+                        <img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?q=80&w=600" class="card-img-top" alt="Post 2">
+                        <div class="card-body">
+                            <h5 class="fw-bold">Cómo posar frente al mar</h5>
+                            <p class="text-muted small">02 de Abril, 2026</p>
+                            <p class="card-text">Guía rápida para lucir natural en tu próxima sesión de playa.</p>
+                            <a href="#" class="text-primary fw-bold text-decoration-none">Leer más →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 blog-card">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=600" class="card-img-top" alt="Post 3">
+                        <div class="card-body">
+                            <h5 class="fw-bold">Equipo recomendado 2026</h5>
+                            <p class="text-muted small">20 de Mayo, 2026</p>
+                            <p class="card-text">Lo que cargo en mi mochila para sesiones de alta montaña.</p>
+                            <a href="#" class="text-primary fw-bold text-decoration-none">Leer más →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="section-padding bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">Hablemos de tu proyecto</h2>
+                    <p class="lead">¿Listo para crear imágenes increíbles? Envíame un mensaje.</p>
+                </div>
+                <div class="col-lg-6">
+                    <form class="bg-white p-5 rounded-4 shadow-sm">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Nombre Completo</label>
+                            <input type="text" class="form-control" placeholder="Ej. Ana García" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Email</label>
+                            <input type="email" class="form-control" placeholder="ana@ejemplo.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tipo de Sesión</label>
+                            <select class="form-select">
+                                <option>Retrato Personal</option>
+                                <option>Evento / Boda</option>
+                                <option>Comercial / Agencia</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Mensaje</label>
+                            <textarea class="form-control" rows="4" placeholder="Cuéntame tu idea..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-custom w-100 py-3">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 Juanito Pérez Fotografía. Todos los derechos reservados.</p>
+            <div class="mt-2">
+                <a href="#" class="text-white me-3 fs-4"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="text-white me-3 fs-4"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="text-white fs-4"><i class="bi bi-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
